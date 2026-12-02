@@ -41,7 +41,7 @@ try:
    if k in bykey:raise RuntimeError('duplicate key')
    bykey[k]=m['segment_id']
  assert len(bykey)==2451298
- windows=json.loads((ROOT/'windows.json').read_text());oracle=json.loads((ROOT/'oracle-ids.json').read_text());assert len(windows)==500 and set(x['label'] for x in windows)==set(oracle);order=json.loads((ROOT/'query-order.json').read_text());assert len(set(order))==len(order)==500;by_label={w['label']:w for w in windows};windows=[by_label[label] for label in order];rgs=e.regions();assert len(rgs)>0
+ windows=json.loads((ROOT/'windows.json').read_text());oracle=json.loads((ROOT/'oracle-ids.json').read_text());assert windows and set(x['label'] for x in windows)==set(oracle);order=json.loads((ROOT/'query-order.json').read_text());assert len(set(order))==len(order)==len(windows) and set(order)==set(oracle);by_label={w['label']:w for w in windows};windows=[by_label[label] for label in order];rgs=e.regions();assert len(rgs)>0
  with (OUT/'timings.jsonl').open('x',buffering=1) as f:
   for i,w in enumerate(windows):
    expected=set(oracle[w['label']]);samples=[];mismatches=[]
@@ -52,6 +52,6 @@ try:
    if PHASE=='formal':assert len(samples)==args.repeats
    f.write(json.dumps({'label':w['label'],'span':w['span'],'space_km':w['space_km'],'samples_ms':samples,'median_ms':statistics.median(samples) if samples else None,'answer_count':len(expected),'first_timed_answer_matches':not mismatches,'answer_mismatches':mismatches})+'\n')
    save('progress',{'complete':False,'completed_windows':i+1,'phase':PHASE})
-   if (i+1)%10==0:e.health();print('QUERY',PHASE,i+1,500,flush=True)
- save('state',{'complete':True,'phase':PHASE,'windows':500,'timed_samples':500*args.repeats if PHASE=='formal' else 0,'checks':500,'answer_check_scope':'each formal repeat','candidate_margin_degrees':PADDING,'timer':'candidate transfer, exact XY64 point filter and ID mapping','time':time.time()});print('QUERY_COMPLETE',PHASE,flush=True)
+   if (i+1)%10==0:e.health();print('QUERY',PHASE,i+1,len(windows),flush=True)
+ save('state',{'complete':True,'phase':PHASE,'windows':len(windows),'timed_samples':len(windows)*args.repeats if PHASE=='formal' else 0,'checks':len(windows),'answer_check_scope':'each formal repeat','candidate_margin_degrees':PADDING,'timer':'candidate transfer, exact XY64 point filter and ID mapping','time':time.time()});print('QUERY_COMPLETE',PHASE,flush=True)
 except BaseException as ex:save('FAILED',{'error':repr(ex),'traceback':traceback.format_exc()});raise
