@@ -1,0 +1,28 @@
+[rocksdb]
+max-background-jobs = 8
+[rocksdb.titan]
+enabled = false
+[rocksdb.defaultcf]
+dynamic-level-bytes = false
+max-bytes-for-level-base = "512MiB"
+max-bytes-for-level-multiplier = 10
+write-buffer-size = "128MiB"
+max-write-buffer-number = 8
+block-size = "32KiB"
+target-file-size-base = "32MiB"
+enable-compaction-guard = false
+max-compaction-bytes = "128MB"
+level0-file-num-compaction-trigger = 8
+level0-slowdown-writes-trigger = 64
+level0-stop-writes-trigger = 128
+disable-auto-compactions = false
+experimental-st-compaction = false
+experimental-st-block-compaction-ratio = 0.0
+experimental-st-block-mbr-flush-enable = false
+experimental-st-compaction-alpha = 0.5
+experimental-st-compaction-l1-l2-tiered = false
+experimental-st-compaction-real-tiered-l1-l2 = false
+experimental-st-compaction-tiered-max-runs-per-level = 16
+
+experimental-st-leveled-intra-level = true
+experimental-st-compaction-level-trigger-ratio = 0.7

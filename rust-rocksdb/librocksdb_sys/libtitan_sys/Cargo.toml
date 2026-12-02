@@ -1,0 +1,27 @@
+[package]
+name = "libtitan_sys"
+version = "0.0.1"
+build = "build.rs"
+links = "titan"
+license = "Apache-2.0"
+
+[dependencies]
+bzip2-sys = "0.1.8+1.0.8"
+libc = "0.2.11"
+libz-sys = { version = "1.1", features = ["static"] }
+zstd-sys = "2.0.1+zstd.1.5.2"
+lz4-sys = "1.9"
+
+[features]
+default = []
+# portable doesn't require static link, though it's meaningless
+# when not using with static-link right now in this crate.
+portable = []
+sse = []
+
+[build-dependencies]
+cc = "1.0.3"
+cmake = "0.1"
+
+[dependencies.snappy-sys]
+path = "/home/lfh/stlsm_tikv/deps/local/rust-snappy/snappy-sys"

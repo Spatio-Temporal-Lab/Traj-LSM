@@ -1,0 +1,17 @@
+*.swo
+*.swp
+*.orig
+*.bk
+_rust_rocksdb*
+*rlib
+tags
+
+.idea/
+out/
+*.iml
+.vscode
+
+target
+Cargo.lock
+rust-toolchain
+rust-toolchain.toml

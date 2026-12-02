@@ -1,0 +1,9 @@
+/build/
+/outputs/
+/data/
+**/target/
+**/__pycache__/
+*.pyc
+*.o
+*.a
+*.log

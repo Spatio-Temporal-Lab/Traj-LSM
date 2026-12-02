@@ -1,0 +1,23 @@
+--- librocksdb_sys/rocksdb/table/block_based/block_based_table_builder.cc
++++ librocksdb_sys/rocksdb/table/block_based/block_based_table_builder.cc
+@@ -1653,5 +1653,20 @@
+   const std::vector<StIndexEntry>& entries =
+       rep_->index_builder->st_index_entries();
+   if (entries.empty()) {
+     return;
+   }
++  if (entries.size() != rep_->props.num_data_blocks) {
++    rep_->SetStatus(Status::Corruption(
++        "ST Index entry count does not match Data Block count"));
++    return;
++  }
++  uint64_t previous_offset = 0;
++  for (const StIndexEntry& entry : entries) {
++    if (entry.handle().IsNull() ||
++        (previous_offset != 0 && entry.offset <= previous_offset)) {
++      rep_->SetStatus(Status::Corruption(
++          "ST Index entries do not map to distinct ordered Data Blocks"));
++      return;
++    }
++    previous_offset = entry.offset;
++  }
